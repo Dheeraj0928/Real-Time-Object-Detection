@@ -1,0 +1,58 @@
+# Real-Time Object Detection - Default Configuration
+# Override via CLI flags or a custom YAML file.
+
+model:
+  name: yolov5s          # yolov5n | yolov5s | yolov5m | yolov5l | yolov5x | custom
+  weights: null          # Path to custom .pt weights (overrides name when set)
+  device: auto           # auto | cpu | cuda | 0 | 1
+  img_size: 640
+  half: false            # FP16 inference on CUDA
+
+inference:
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+  max_detections: 300
+  classes: null          # null = all COCO classes; or list of class indices e.g. [0, 2, 5]
+  agnostic_nms: false
+
+display:
+  show_labels: true
+  show_confidence: true
+  line_thickness: 2
+  font_scale: 0.6
+  box_color: [0, 255, 0]   # BGR
+  text_color: [255, 255, 255]
+  show_fps: true
+  show_count: true
+  show_latency: true
+  window_name: "Real-Time Object Detection"
+
+sources:
+  webcam_index: 0
+  video_path: null
+  image_path: null
+  folder_path: null
+
+output:
+  save_dir: outputs
+  save_images: true
+  save_video: true
+  save_detections: true
+  detection_format: csv    # csv | json
+  screenshot_prefix: screenshot
+  video_codec: mp4v
+
+logging:
+  level: INFO
+  log_file: outputs/detection.log
+  console: true
+
+performance:
+  warmup_frames: 5
+  batch_size: 1
+  num_threads: 4
+  capture_buffer_size: 1
+
+export:
+  onnx_opset: 12
+  simplify_onnx: true
